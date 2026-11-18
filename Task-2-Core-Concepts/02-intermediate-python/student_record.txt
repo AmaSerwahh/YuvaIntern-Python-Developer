@@ -1,0 +1,4 @@
+Name: Eugenia
+Course: Computer Science
+Level: 200
+Status: Active student

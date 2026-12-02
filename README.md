@@ -58,3 +58,47 @@ The task focused on strengthening fundamental and intermediate Python programmin
 
 ## Key Learning Outcomes
 Through this task, I gained practical experience in writing Python programs, organizing code, handling errors, working with files, using external packages, implementing classes and objects, validating user input, and debugging.
+
+
+# Task 4: Testing and Quality Assurance
+
+This beginner-level project tests the OOP Student Management System from Task 2. The original program is preserved in `baseline/`. The Task 4 copy adds validation and automated tests while keeping the class, list, function, and menu structure easy to follow.
+
+## Run the application
+
+From this folder, run:
+
+```bash
+python student_management.py
+```
+
+## Run the tests
+
+Run the unit, integration, and system tests with Python’s built-in `unittest`:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The latest recorded run passed 13 tests. See `evidence/test_run.txt` for the output.
+
+## Run the performance check
+
+```bash
+python performance_check.py
+```
+
+This measures repeated searches in a list of 10,000 student records. The timing is a small local measurement and may vary between computers.
+
+## Project files
+
+- `student_management.py` — Task 4 application.
+- `baseline/` — preserved Task 2 program.
+- `tests/` — unit, integration, and system tests.
+- `test_cases/test_cases.csv` — test scenarios and recorded results.
+- `evidence/` — test output, timing results, review notes, and screenshots.
+- `Task4_Testing_QA_Report.docx` — final Task 4 report.
+
+## Evidence note
+
+The screenshots show actual PyCharm and program runs. The invalid-grade screenshot records the behavior before the nonnumeric input message was improved; the updated tests verify the fix. No peer review or test result is claimed unless it was actually performed.

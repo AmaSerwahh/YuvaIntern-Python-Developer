@@ -1,0 +1,20 @@
+test_bad_grade_is_retried_and_only_valid_grade_is_saved (test_integration.IntegrationTests.test_bad_grade_is_retried_and_only_valid_grade_is_saved) ... ok
+test_display_empty_list (test_integration.IntegrationTests.test_display_empty_list) ... ok
+test_register_add_grade_and_display_same_student (test_integration.IntegrationTests.test_register_add_grade_and_display_same_student) ... ok
+test_unknown_id_and_duplicate_id_are_handled (test_integration.IntegrationTests.test_unknown_id_and_duplicate_id_are_handled) ... ok
+test_adds_regular_and_boundary_grades (test_student.StudentTests.test_adds_regular_and_boundary_grades) ... ok
+test_average_for_multiple_decimal_grades (test_student.StudentTests.test_average_for_multiple_decimal_grades) ... ok
+test_display_info_for_student_with_and_without_grades (test_student.StudentTests.test_display_info_for_student_with_and_without_grades) ... ok
+test_rejects_invalid_grades (test_student.StudentTests.test_rejects_invalid_grades) ... ok
+test_student_starts_with_no_grades_and_average_zero (test_student.StudentTests.test_student_starts_with_no_grades_and_average_zero) ... ok
+test_full_student_workflow (test_system.SystemTests.test_full_student_workflow) ... ok
+test_invalid_menu_and_empty_display (test_system.SystemTests.test_invalid_menu_and_empty_display) ... ok
+test_missing_student_id_shows_message_and_continues (test_system.SystemTests.test_missing_student_id_shows_message_and_continues) ... ok
+test_non_numeric_and_out_of_range_grades_are_retried (test_system.SystemTests.test_non_numeric_and_out_of_range_grades_are_retried) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.150s
+
+OK
+Student added successfully.
+Grade added successfully.

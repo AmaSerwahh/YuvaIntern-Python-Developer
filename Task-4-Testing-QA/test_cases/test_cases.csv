@@ -1,0 +1,14 @@
+Test ID,Type,Scenario,Input,Expected result,Actual result,Status
+UT-001,Unit,New student average,No grades,Average is 0,Average was 0,Pass
+UT-002,Unit,Valid grade boundaries,0 and 100,Both are accepted,Both were accepted,Pass
+UT-003,Unit,Invalid grades,-1 101 NaN infinity True abc,Each raises ValueError and saves no grade,Each raised ValueError; no invalid grade saved,Pass
+UT-004,Unit,Decimal average,75.5 and 84.5,Average is 80,Average was 80,Pass
+UT-005,Unit,Student display,No grades then 82.25,No-grade message then average 82.25,Both expected outputs observed,Pass
+IT-001,Integration,Register add grade and display,Ada S-104 Python grade 88,Same student shows grade and average,One student showed grade 88 and average 88.0,Pass
+IT-002,Integration,Invalid grade retry,abc then 101 then 90,Show clear text and range messages; save only 90,After fix both messages appeared and only 90.0 was saved,Pass
+IT-003,Integration,Unknown and duplicate ID,S404 and existing S1,Show messages without adding duplicate,Messages shown; student count remained one,Pass
+IT-004,Integration,Display empty collection,No students,Show empty-list message,Empty-list message shown,Pass
+ST-001,System,Complete register-grade-display-exit workflow,Menu choices 1 2 3 4 with grade 88,Successful workflow and average 88.0,All expected messages observed; process exited 0,Pass
+ST-002,System,Invalid menu and empty display,x then 3,Show invalid-option and empty-list messages,Both messages shown,Pass
+ST-003,System,Reject invalid grade then accept 0,abc then 101 then 0,Show clear text and range messages; display average 0.0,After fix both messages appeared and grade 0.0 was displayed,Pass
+ST-004,System,Missing student ID,S404,Show not-found and continue,Not-found and exit messages observed,Pass

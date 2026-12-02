@@ -1,0 +1,6 @@
+Records: 10,000
+Repeated lookups: 5
+Lookup strategy: scan the list from the beginning
+Times in milliseconds: [0.259, 0.249, 0.252, 0.248, 0.244]
+Median milliseconds: 0.249
+This is a small local measurement, not a guarantee for other computers.

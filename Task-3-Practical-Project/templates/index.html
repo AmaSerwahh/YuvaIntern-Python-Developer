@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}
+<title>Student's Portal</title>
+{% endblock %}
+
+{% block content %}
+<table class="table">
+    <thead>
+    <tr>
+        <th>S/N</th>
+        <th>Name</th>
+        <th>Gender</th>
+        <th>Score</th>
+        <th>Admission Status</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td></td>
+        <td class="name"></td>
+        <td class="gender"></td>
+        <td class="score"></td>
+        <td class="admission-status"></td>
+        <td>
+            <button type="button" class="btn btn-default" aria-label="Left Align">
+              <span class="glyphicon glyphicon-eye-open" aria-hidden="true"></span>
+            </button>
+        </td>
+
+    </tr>
+    </tbody>
+</table>
+{% endblock %}

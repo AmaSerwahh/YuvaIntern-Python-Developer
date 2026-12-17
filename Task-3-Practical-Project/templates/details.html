@@ -5,4 +5,27 @@
 {% endblock %}
 
 {% block content %}
+<div class="detail-card">
+    <div class="row">
+        <div class="col-md-4">
+            {% if record.get('image_filename') %}
+            <img src="{{ url_for('static', filename='student_uploads/' ~ record.get('image_filename')) }}" alt="Student Image" class="img-thumbnail mb-3" style="max-width: 300px;">
+            {% endif %}
+        </div>
+        <div class="col-md-8">
+            <h3>Personal Information</h3>
+            <p><strong>Name:</strong> {{ record.name }}</p>
+            <p><strong>Email:</strong> {{ record.email }}</p>
+            <p><strong>Date of Birth:</strong> {{ record.date_of_birth }}</p>
+            <p><strong>Phone Number:</strong> {{ record.phone_number }}</p>
+            <p><strong>Gender:</strong> {{ record.gender }}</p>
+            <p><strong>State:</strong> {{ record.state }}</p>
+            <p><strong>Local Government:</strong> {{ record.local_government }}</p>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <h3 class="AI">Academic Information</h3>
+        <p><strong>Score:</strong> {{ record.score }}</p>
+    </div>
+</div>
 {% endblock %}

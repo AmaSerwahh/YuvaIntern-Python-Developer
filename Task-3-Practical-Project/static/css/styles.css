@@ -4,7 +4,7 @@ html {
 }
 
 body {
-  margin-bottom: 45px; /* Margin bottom by footer height */
+  margin: 0;
 }
 
 nav.navbar{
@@ -61,11 +61,6 @@ label{
   color: purple;
 }
 
-input {
-    box-sizing: border-box;
-    padding: 10px 12px;
-}
-
 .form-group{
     width: 800px;
     margin: 20px auto;
@@ -89,10 +84,29 @@ input {
 }
 
 .form-group button{
-    margin: 20px 0;
+    margin: 30px 0 80px;
     font-size: 20px;
     background-color: purple;
     color: white;
+}
+
+.detail-card h3 {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 20px 0 10px;
+    font-size: 24px;
+    font-weight: bold;
+    background-color: purple;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 4px;
+}
+
+.detail-card p{
+    font-size: 18px;
+    margin: 20px 0;
+    background-color: white;
 }
 
 .footer {

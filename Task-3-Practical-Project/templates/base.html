@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="{{url_for('static', filename = 'css/styles.css')}}">
     <script src="https://code.jquery.com/jquery-3.8.0.js" integrity="sha256-/kBJEgNvXFuC0vfFREdzfv7vyPT1es3X+YuHXzwOmtA=" crossorigin="anonymous"></script>
     <script src="{{url_for('static', filename = 'js/bootstrap.js')}}"></script>
+    <script src="{{url_for('static', filename = 'js/states.js')}}"></script>
     <script src="{{url_for('static', filename = 'js/scripts.js')}}"></script>
     {% block title %}{% endblock %}
 </head>
@@ -27,6 +28,16 @@
     </div>
   </nav>
   <div class="container-fluid">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {% if category == 'flash_success' %}alert-success
+          {% elif category == 'flash_danger' %}alert-danger{% elif category == 'flash_warning' %}alert-warning{% else %}alert-info{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
     {% block content %}{% endblock %}
   </div>
 

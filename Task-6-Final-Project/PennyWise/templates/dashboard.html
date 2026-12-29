@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Overview · PennyWise{% endblock %}
+{% block heading %}Good money habits start here.{% endblock %}
+{% block content %}
+<section class="welcome-row"><p>Here’s a quick look at your finances.</p><span class="date-pill">● &nbsp; Personal finance overview</span></section>
+<section class="summary-grid">
+  <article class="summary-card balance-card"><div class="card-top"><span>Available balance</span><span class="card-icon">◈</span></div><div class="amount">GH₵ {{ "%.2f"|format(balance) }}</div><div class="card-foot">Income minus expenses</div></article>
+  <article class="summary-card"><div class="card-top"><span>Total income</span><span class="metric-icon income-icon">↗</span></div><div class="amount">GH₵ {{ "%.2f"|format(income) }}</div><div class="card-foot positive">Money received</div></article>
+  <article class="summary-card"><div class="card-top"><span>Total expenses</span><span class="metric-icon expense-icon">↘</span></div><div class="amount">GH₵ {{ "%.2f"|format(expenses) }}</div><div class="card-foot">Money spent</div></article>
+</section>
+<section class="section-heading"><div><span class="eyebrow">ACTIVITY</span><h2>Recent transactions</h2></div><a class="text-link" href="{{ url_for('transactions') }}">View all transactions →</a></section>
+{% if recent_transactions %}
+<div class="table-card"><table><thead><tr><th>TRANSACTION</th><th>CATEGORY</th><th>DATE</th><th class="align-right">AMOUNT</th></tr></thead><tbody>
+{% for item in recent_transactions %}
+<tr><td><div class="transaction-name"><span class="transaction-symbol {{ item.transaction_type|lower }}">{{ '↗' if item.transaction_type == 'Income' else '↘' }}</span><div><strong>{{ item.description or item.category }}</strong><small>{{ item.transaction_type }}</small></div></div></td><td><span class="category-chip">{{ item.category }}</span></td><td>{{ item.transaction_date.strftime('%d %b %Y') }}</td><td class="align-right amount-cell {{ item.transaction_type|lower }}">{{ '+' if item.transaction_type == 'Income' else '−' }} GH₵ {{ "%.2f"|format(item.amount) }}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}
+<div class="empty-state"><div class="empty-icon">↗</div><h3>Your money story starts here.</h3><p>Add your first income or expense to see your dashboard come to life.</p><a class="button button-primary" href="{{ url_for('new_transaction') }}">Add your first transaction</a></div>
+{% endif %}
+{% endblock %}

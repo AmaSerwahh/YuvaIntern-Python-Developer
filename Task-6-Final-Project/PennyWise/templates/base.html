@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PennyWise{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">P</span><span>PennyWise</span></a>
+      <p class="nav-caption">WORKSPACE</p>
+      <nav>
+        <a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span>▦</span> Overview</a>
+        <a class="nav-link {% if request.endpoint in ['transactions', 'new_transaction', 'edit_transaction'] %}active{% endif %}" href="{{ url_for('transactions') }}"><span>↔</span> Transactions</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-note"><span class="note-dot"></span><div><strong>Small steps add up.</strong><small>Stay wise with every cedi.</small></div></div>
+        <span class="side-currency">CURRENCY · GH₵</span>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div><span class="eyebrow">YOUR MONEY, IN FOCUS</span><h1>{% block heading %}Overview{% endblock %}</h1></div>
+        <a class="button button-primary" href="{{ url_for('new_transaction') }}">＋ Add transaction</a>
+      </header>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-wrap">
+          {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+      <footer>Made for clearer money decisions. <span>PennyWise · GH₵</span></footer>
+    </main>
+  </div>
+</body>
+</html>
